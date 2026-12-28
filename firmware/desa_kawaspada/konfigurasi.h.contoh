@@ -1,0 +1,23 @@
+#pragma once
+// ===== Berkas ini BOLEH dibiarkan apa adanya. Wi-Fi dan kunci alat TIDAK perlu diisi di sini. =====
+// Wi-Fi: saat pertama menyala (atau Wi-Fi berubah) alat membuka hotspot "SIAGA-SETUP" (3x bip).
+// Sambungkan HP ke sana, pilih Wi-Fi, simpan. Tersimpan di alat, tanpa compile ulang.
+// Kunci alat dibuat otomatis dari ID chip dan dipasangkan sendiri oleh server.
+
+const char* DEVICE_ID  = "maket-01";
+
+// OPSIONAL: Wi-Fi cadangan bila belum pernah diisi lewat HP. Kosongkan ("") bila tidak dipakai.
+const char* WIFI_SSID  = "";
+const char* WIFI_PASS  = "";
+
+// OPSIONAL: bila alat tidak menemukan server otomatis, isi alamat laptop (IP tampil di jendela JALANKAN.bat):
+// #define SERVER_URL "http://192.168.1.5:3002"
+
+#define PAKAI_MQTT 0   // 0 = Wi-Fi yang sama (disarankan, otomatis). 1 = lewat broker MQTT (lanjutan)
+// Hanya dipakai bila PAKAI_MQTT 1:
+const char*    MQTT_HOST   = "xxxx.emqxsl.com";
+const uint16_t MQTT_PORT   = 8883;
+const bool     MQTT_TLS    = true;
+const char*    MQTT_USER   = "user_alat";
+const char*    MQTT_PASS   = "ISI_MQTT_PASS";
+const char*    MQTT_PREFIX = "siaga";

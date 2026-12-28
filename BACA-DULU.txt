@@ -1,0 +1,69 @@
+KAWASPADA v7 - WhatsApp LEWAT BAILEYS SAJA
+=============================================
+Perubahan v7: Fonnte dan webhook DIHAPUS. WhatsApp hanya lewat Baileys (server tersambung langsung ke WhatsApp
+dengan scan QR, seperti menautkan WhatsApp Web). Semua berkas yang dulu hilang sudah ada. Siap dijalankan.
+
+A. SYARAT DI LAPTOP
+   - Windows, Node.js versi 20 atau lebih baru (LTS) dari https://nodejs.org
+   - Internet saat pertama kali (memasang paket) dan selama WhatsApp dipakai.
+   - Satu nomor WhatsApp khusus untuk bot (disarankan nomor cadangan, bukan nomor pribadi utama).
+
+B. MENJALANKAN (cukup klik dua kali JALANKAN.bat)
+   1. Pertama kali: paket dipasang otomatis (beberapa menit), izin firewall diminta (klik Yes).
+   2. Kata sandi admin tampil sekali di jendela hitam. Catat, lalu ganti di tab Keamanan.
+   3. Dashboard terbuka otomatis (http://localhost:3002).
+   4. Tab Notifikasi > Hubungkan WhatsApp > scan kode QR dari ponsel:
+      WhatsApp > Perangkat tertaut > Tautkan perangkat. Status berubah menjadi "Terhubung".
+   5. Masukkan nomor bot ke grup warga, klik "Ambil daftar grup", pilih grup, Simpan, lalu Kirim uji.
+   Sesi tersimpan di folder server\wa-session, jadi sesudah server dimatikan dan dinyalakan lagi tidak perlu scan ulang.
+   Pesan peringatan yang gagal terkirim (WhatsApp sedang putus) dicoba ulang otomatis 5, 15, dan 45 detik.
+
+C. CATATAN PENTING BAILEYS
+   - Baileys memakai WhatsApp Web secara tidak resmi. Nomor bisa dibatasi atau diblokir WhatsApp bila dipakai berlebihan.
+     Karena itu pesan dikirim berurutan dengan jeda 1-3 detik, dan pesan hanya dikirim saat level berubah.
+   - Satu nomor hanya boleh dipakai satu server. Bila muncul "sesi dipakai di tempat lain", tutup server yang lain.
+   - Bila dikeluarkan dari Perangkat tertaut di ponsel, klik Hubungkan lalu scan ulang.
+   - Untuk menautkan nomor lain: Berhenti (keluar) lalu Hubungkan, atau jalankan RESET-DATA.bat.
+
+D. FIRMWARE (Arduino IDE)
+   - Papan: NodeMCU 1.0 (ESP-12E), core ESP8266 terbaru. Library: ArduinoJson VERSI 7 ATAU LEBIH BARU, dan PubSubClient.
+   - Salin firmware\desa_kawaspada\konfigurasi.h.contoh menjadi konfigurasi.h bila konfigurasi.h belum ada
+     (Wi-Fi tidak perlu diisi: alat membuka hotspot SIAGA-SETUP saat pertama menyala).
+   - Ganti Wi-Fi alat dilakukan lewat hotspot SIAGA-SETUP (bukan dari dashboard). Serial Monitor: x = hapus Wi-Fi,
+     R (huruf besar) = hapus semua data alat, k = kalibrasi dasar (wadah KOSONG).
+   - Sketsa firmware sudah diuji kompilasi (mode Wi-Fi biasa dan mode MQTT).
+
+E. DEFAULT MAKET (wadah thinwall 750 mL) - KALIBRASI LANGSUNG DALAM CM SEBENARNYA
+   Jarak sensor ke dasar wadah = 12,5 cm (tekan "Tangki kosong" di Kalibrasi saat wadah kosong untuk presisi), skala 1 (angka dashboard = cm di maket), 1 cm = 100 mL.
+   NORMAL 0-1 cm | WASPADA mulai 1,1 | SIAGA mulai 2,1 | AWAS mulai 3,6 (sampai 5 cm) = sekitar 110 / 210 / 360 mL.
+   Alat mengirim data tiap 1 detik; dashboard diperbarui seketika (SSE). Level naik butuh 2 bacaan, turun 5 bacaan.
+   Fitur pompa isi-otomatis disembunyikan dari dashboard. Demo: tuang air manual memakai gelas ukur.
+
+I. AI (GROQ) - TEMPEL KUNCI DI DASHBOARD (tab AI)
+   1. Buat kunci gratis di https://console.groq.com/keys (tanpa kartu kredit, diawali gsk_).
+   2. Dashboard > tab AI > Kunci API Groq: tempel utuh (spasi dan tanda kutip dibersihkan otomatis) > Simpan perubahan.
+      Server langsung menguji kunci dan menampilkan hasilnya. AI dan tanya jawab warga sudah menyala bawaan.
+   3. Isi "Panduan desa" dengan data RESMI dari BPBD/Linmas/desa (tempat pengungsian, jalur, nomor). AI tidak punya data lokasi sendiri;
+      nama tempat HANYA diambil dari kolom ini. Kosong = AI menyarankan menghubungi Linmas atau BPBD.
+   4. Di grup WhatsApp warga ketik: STATUS, atau TANYA lalu pertanyaan (contoh: TANYA di mana tempat pengungsian?).
+   AI hanya menjawab: banjir dan kondisi sungai, tempat pengungsian, dan cara menyelamatkan diri.
+   Pertanyaan lain dijawab sopan bahwa di luar topik.
+   Anti-limit: paket gratis Groq membatasi per model (30 permintaan/menit, 1.000/hari, 8.000 token/menit, 200.000 token/hari).
+   Server memakai 3 model bergantian (gpt-oss-20b, qwen3.8-27b, gpt-oss-120b), mencatat token, berhenti sebelum 90%,
+   mematuhi waktu tunggu dari Groq, menyimpan jawaban sama 10 menit, dan membatasi tiap warga. Bila semua penuh,
+   pesan peringatan standar TETAP terkirim (AI hanya tambahan). Model Llama sudah tidak gratis di Groq.
+
+J. SATUAN: tinggi air tampil dalam cm dan milimeter, mis. 1.8 cm (18 mm), di dashboard dan di semua pesan.
+F. MQTT (OPSIONAL, hanya bila alat dan laptop beda jaringan)
+   Isi MQTT_URL, MQTT_USER, MQTT_PASS di JALANKAN.bat (hapus "rem"), dan PAKAI_MQTT 1 di konfigurasi.h alat.
+   Topik: siaga/<id-alat>/telemetry, /cmd, /status.
+
+G. HAPUS DATA / ULANG DARI NOL
+   Tutup jendela JALANKAN.bat, klik RESET-DATA.bat, ketik HAPUS. Terhapus: riwayat, pengaturan, sandi admin,
+   sesi WhatsApp, kunci enkripsi. Wi-Fi di alat: lihat bagian D.
+   JANGAN memakai secret.key dari zip lama; kunci baru dibuat otomatis.
+
+H. BERKAS
+   server\server.js        server dan API dashboard        server\wa_baileys.js   WhatsApp Baileys
+   server\mqtt_bridge.js   jembatan MQTT (opsional)        server\template_pesan.json  contoh gaya pesan
+   server\public\          tampilan dashboard              firmware\               program alat (ESP8266)

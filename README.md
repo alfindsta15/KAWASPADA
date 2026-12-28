@@ -16,4 +16,4 @@ ESP8266, sensor ultrasonik JSN-SR04T, Node.js
 
 ## Catatan
 
-Panduan pemasangan ada di `TUTORIAL.md`. Alat ini masih prototipe dan belum dipasang di lapangan.
+Alat ini masih prototipe dan belum dipasang di lapangan.

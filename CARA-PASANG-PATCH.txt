@@ -1,0 +1,5 @@
+1. Tutup jendela hitam JALANKAN.bat yang lama.
+2. Ekstrak zip ini ke folder proyek Anda yang sekarang, pilih Replace/Timpa semua berkas.
+3. Jalankan JALANKAN.bat lagi, lalu buka dashboard dan tekan Ctrl+F5.
+4. Menu kiri akan punya tab AI (antara Notifikasi dan Koneksi): tempel kunci Groq di sana lalu Simpan perubahan.
+5. Upload firmware\desa_kawaspada\desa_kawaspada.ino ke NodeMCU (jarak dasar 12,5 cm). Dengan wadah kosong, klik Tangki kosong di tab Kalibrasi.

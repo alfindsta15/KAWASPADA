@@ -1,22 +1,20 @@
 {
-  "name": "siaga-banjir",
-  "version": "1.0.0",
+  "name": "kawaspada",
+  "version": "7.0.0",
+  "description": "Server dashboard dan peringatan dini banjir (maket desa siaga banjir) - WhatsApp lewat Baileys",
   "private": true,
-  "engines": {
-    "node": ">=18"
-  },
+  "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js",
-    "simulasi": "node tools/simulasi.js",
-    "test": "node tools/uji.js",
-    "uji:dashboard": "node tools/uji_dashboard.js",
-    "uji:keamanan": "node tools/uji_keamanan.js",
-    "uji:maket": "node tools/uji_maket.js",
-    "uji:mqtt": "node tools/uji_mqtt.js",
-    "broker:uji": "node tools/stub/mqtt-broker-mini.js"
+    "cek": "node server/cek.js"
   },
-  "optionalDependencies": {
-    "@whiskeysockets/baileys": "7.0.0-rc14",
-    "qrcode": "1.5.4"
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "baileys": "7.2.1",
+    "baileys-voip": "0.1.1",
+    "node-datachannel": "0.33.6",
+    "mqtt": "^5.10.0",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
   }
 }

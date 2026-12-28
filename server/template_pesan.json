@@ -1,0 +1,43 @@
+{
+  "standar": {
+    "tpl_normal": "🟢 *INFORMASI KETINGGIAN AIR*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Kondisi: {tren} ({laju} cm/jam)\n\n{tindakan}\n\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Sistem Pemantauan Banjir_",
+
+    "tpl_waspada": "🟡 *PERINGATAN DINI BANJIR*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Kondisi: {tren} ({laju} cm/jam)\n\n⚠️ *TINDAKAN YANG DISARANKAN*\n{tindakan}\n\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Tetap waspada dan pantau kondisi sekitar._",
+
+    "tpl_siaga": "🟠 *PERINGATAN KAWASPADA*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Kondisi: {tren} ({laju} cm/jam)\n\n🚨 *TINDAKAN SEGERA*\n{tindakan}\n\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Tingkatkan kewaspadaan dan kesiapsiagaan._",
+
+    "tpl_awas": "🔴 *PERINGATAN BAHAYA BANJIR*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Kondisi: {tren} ({laju} cm/jam)\n\n🚨 *TINDAKAN DARURAT*\n{tindakan}\n\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Utamakan keselamatan jiwa. Ikuti arahan petugas setempat._",
+
+    "tpl_daily": "📋 *LAPORAN PEMANTAUAN HARIAN*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n\n{emoji} Status: *{level}*\n💧 Tinggi air saat ini: *{tinggi} cm*\n\n📊 *REKAP 24 JAM TERAKHIR*\n🔻 Terendah: {min24} cm\n🔺 Tertinggi: {max24} cm\n\n📡 Kondisi perangkat: {alat}\n🕒 Waktu laporan: {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Laporan pemantauan berkala_",
+
+    "tpl_offline": "⚠️ *PERINGATAN GANGGUAN PERANGKAT*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n📡 Status: *TIDAK TERHUBUNG*\n⏱️ Tidak ada data masuk selama lebih dari *{menit} menit*.\n\n🔧 *TINDAKAN YANG DISARANKAN*\n• Periksa catu daya perangkat.\n• Periksa koneksi jaringan.\n• Pastikan sensor dan perangkat berfungsi.\n• Lakukan pemantauan tinggi air secara manual.\n\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Gangguan komunikasi perangkat_"
+  },
+
+  "ringkas": {
+    "tpl_normal": "🟢 *NORMAL* | {lokasi}\n💧 Air: *{tinggi} cm* ({tren})\n{penutup}",
+
+    "tpl_waspada": "🟡 *WASPADA* | {lokasi}\n💧 Air: *{tinggi} cm* ({tren})\n⚠️ {tindakan}\n{penutup}",
+
+    "tpl_siaga": "🟠 *SIAGA* | {lokasi}\n💧 Air: *{tinggi} cm* ({tren})\n🚨 {tindakan}\n{penutup}",
+
+    "tpl_awas": "🔴 *AWAS BANJIR* | {lokasi}\n💧 Air: *{tinggi} cm*\n🚨 {tindakan}\n{penutup}",
+
+    "tpl_daily": "📋 *LAPORAN HARIAN* | {lokasi}\n{emoji} {level} | Air: *{tinggi} cm*\n📊 24 jam: {min24}–{max24} cm\n📡 Alat: {alat}",
+
+    "tpl_offline": "⚠️ *PERANGKAT OFFLINE*\n📍 {lokasi}\nTidak ada data selama >{menit} menit.\nPeriksa perangkat dan lakukan pemantauan manual."
+  },
+
+  "tegas": {
+    "tpl_normal": "🟢 *STATUS AMAN / NORMAL*\n━━━━━━━━━━━━━━━━━━\n📍 {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Tren: {tren} ({laju} cm/jam)\n\n{tindakan}\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Pemantauan aktif_",
+
+    "tpl_waspada": "🟡 *PERHATIAN - STATUS WASPADA*\n━━━━━━━━━━━━━━━━━━\n📍 {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Tren: {tren} ({laju} cm/jam)\n\n⚠️ *LANGKAH ANTISIPASI*\n{tindakan}\n\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Tingkatkan kewaspadaan._",
+
+    "tpl_siaga": "🟠 *PERINGATAN - STATUS SIAGA*\n━━━━━━━━━━━━━━━━━━\n📍 {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Tren: {tren} ({laju} cm/jam)\n\n🚨 *TINDAKAN PRIORITAS*\n{tindakan}\n\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Bersiap menghadapi kemungkinan banjir._",
+
+    "tpl_awas": "🔴 *DARURAT - STATUS AWAS*\n━━━━━━━━━━━━━━━━━━\n📍 {lokasi}\n💧 Tinggi air: *{tinggi} cm*\n📈 Tren: {tren} ({laju} cm/jam)\n\n🚨 *TINDAKAN DARURAT*\n{tindakan}\n\n{penutup}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Prioritaskan keselamatan jiwa. Ikuti instruksi petugas._",
+
+    "tpl_daily": "📊 *REKAPITULASI PEMANTAUAN HARIAN*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n\n{emoji} Status terakhir: *{level}*\n💧 Ketinggian terakhir: *{tinggi} cm*\n\n📉 *STATISTIK 24 JAM*\nTerendah: {min24} cm\nTertinggi: {max24} cm\n\n📡 Status perangkat: {alat}\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Monitoring dan peringatan dini_",
+
+    "tpl_offline": "🔴 *ALERT - PERANGKAT KEHILANGAN KONEKSI*\n━━━━━━━━━━━━━━━━━━\n📍 Lokasi: {lokasi}\n📡 Status: *OFFLINE*\n⏱️ Durasi tanpa data: lebih dari {menit} menit.\n\n⚠️ *TINDAKAN SEGERA*\n1. Periksa sumber daya listrik.\n2. Periksa koneksi internet/perangkat.\n3. Periksa sensor dan modul komunikasi.\n4. Lakukan pemantauan manual sampai perangkat kembali normal.\n\n🕒 {waktu} WIB\n━━━━━━━━━━━━━━━━━━\n_KAWASPADA | Sistem mendeteksi gangguan komunikasi._"
+  }
+}
